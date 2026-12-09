@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "description": "DOM identifier for the event list; generated from the module identifier by default"
+    },
+    "refresh": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 60000,
+      "description": "Refresh interval for each event in milliseconds; 0 disables refreshing"
+    },
+    "title": {
+      "type": "string",
+      "default": "nonamed",
+      "description": "Default event title"
+    },
+    "targetTime": {
+      "$ref": "#/$defs/targetTime"
+    },
+    "locale": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "BCP 47 locale; null inherits the MagicMirror locale"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "year",
+        "years",
+        "quarter",
+        "month",
+        "months",
+        "day",
+        "days",
+        "hour",
+        "hours",
+        "minute",
+        "minutes",
+        "second",
+        "seconds"
+      ],
+      "default": "auto",
+      "description": "Relative-time display unit"
+    },
+    "repeat": {
+      "oneOf": [
+        {
+          "const": false
+        },
+        {
+          "type": "string",
+          "enum": [
+            "yearly",
+            "monthly",
+            "weekly",
+            "daily",
+            "hourly"
+          ]
+        }
+      ],
+      "default": false,
+      "description": "Recurring event interval"
+    },
+    "ignoreBefore": {
+      "$ref": "#/$defs/ignoreWindow"
+    },
+    "ignoreAfter": {
+      "$ref": "#/$defs/ignoreWindow"
+    },
+    "className": {
+      "type": "string",
+      "default": "default",
+      "description": "CSS class assigned to the event and mm-time element"
+    },
+    "output": {
+      "type": "string",
+      "minLength": 1,
+      "default": "<dl><dt class=\"title\"></dt><dd class=\"output\"></dd></dl>",
+      "description": "HTML template containing elements with title and output classes"
+    },
+    "numericAlways": {
+      "type": "boolean",
+      "default": false,
+      "description": "Always display numeric relative values instead of locale terms such as tomorrow"
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false,
+      "description": "Reverse the relative-time direction"
+    },
+    "numberOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show only the relative number"
+    },
+    "numberSign": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show a plus or minus sign when numberOnly is enabled"
+    },
+    "useQuarter": {
+      "type": "boolean",
+      "default": false,
+      "description": "Include quarters when unit is auto"
+    },
+    "manipulate": {
+      "description": "Function receiving the mm-time element and returning the element or replacement node to insert"
+    },
+    "onPassed": {
+      "description": "Function called with the event and mm-time element when the target time passes"
+    },
+    "onUpdated": {
+      "description": "Function called with the event and mm-time element after each refresh"
+    },
+    "events": {
+      "type": "array",
+      "default": [],
+      "description": "Events to display; event properties override the common defaults above",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "targetTime": {
+      "description": "JavaScript Date-compatible value, ISO 8601/RFC 2822 string, or Unix timestamp"
+    },
+    "ignoreWindow": {
+      "oneOf": [
+        {
+          "const": false
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ],
+      "default": false,
+      "description": "False or a time window in milliseconds"
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "targetTime"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "targetTime": {
+          "$ref": "#/$defs/targetTime"
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refresh": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "year",
+            "years",
+            "quarter",
+            "month",
+            "months",
+            "day",
+            "days",
+            "hour",
+            "hours",
+            "minute",
+            "minutes",
+            "second",
+            "seconds"
+          ]
+        },
+        "repeat": {
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "string",
+              "enum": [
+                "yearly",
+                "monthly",
+                "weekly",
+                "daily",
+                "hourly"
+              ]
+            }
+          ]
+        },
+        "ignoreBefore": {
+          "$ref": "#/$defs/ignoreWindow"
+        },
+        "ignoreAfter": {
+          "$ref": "#/$defs/ignoreWindow"
+        },
+        "className": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numericAlways": {
+          "type": "boolean"
+        },
+        "reverse": {
+          "type": "boolean"
+        },
+        "numberOnly": {
+          "type": "boolean"
+        },
+        "numberSign": {
+          "type": "boolean"
+        },
+        "useQuarter": {
+          "type": "boolean"
+        },
+        "manipulate": {
+          "description": "Function receiving the mm-time element and returning the element or replacement node to insert"
+        },
+        "onPassed": {
+          "description": "Function called with the event and mm-time element when the target time passes"
+        },
+        "onUpdated": {
+          "description": "Function called with the event and mm-time element after each refresh"
+        }
+      }
+    }
+  }
+}
