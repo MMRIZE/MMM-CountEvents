@@ -74,7 +74,7 @@ Module.register("MMM-CountEvents", {
         if (nextT.valueOf() < n.valueOf()) nextT.setMonth(nMonth + 1);
         if (nextT.getDate() !== tDate) nextT.setDate(0);
         break;
-      case "weekly":
+      case "weekly": {
         nextT = new Date(
           nYear,
           nMonth,
@@ -89,6 +89,7 @@ Module.register("MMM-CountEvents", {
           nextT.setDate(nDate + 7);
         if (dayDiff !== 0) nextT.setDate(nDate + ((dayDiff + 7) % 7));
         break;
+      }
       case "daily":
         nextT = new Date(
           nYear,
@@ -164,7 +165,9 @@ Module.register("MMM-CountEvents", {
   },
 
   regularize: function (event) {
-    const { events, identifier, ...rest } = this.config;
+    const rest = { ...this.config };
+    delete rest.events;
+    delete rest.identifier;
     return { ...rest, ...event };
   },
 
