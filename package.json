@@ -7,7 +7,8 @@
   "scripts": {
     "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-CountEvents/demo.config.js node --run start:dev",
     "test": "node --test tests/**/*.test.js",
-    "postinstall": "./postinstall.sh"
+    "postinstall": "./postinstall.sh",
+    "release": "commit-and-tag-version --config ./changelog.config.mjs"
   },
   "repository": {
     "type": "git",
@@ -23,5 +24,8 @@
   "bugs": {
     "url": "https://github.com/MMRIZE/MMM-CountEvents/issues"
   },
-  "homepage": "https://github.com/MMRIZE/MMM-CountEvents#readme"
+  "homepage": "https://github.com/MMRIZE/MMM-CountEvents#readme",
+  "devDependencies": {
+    "commit-and-tag-version": "^13.6.0"
+  }
 }

@@ -385,17 +385,8 @@ Mon, 06 Mar 2017 21:22:23 +0000
 2013-02-08 09:30:26.123+07     # +-HH
 ```
 
-## History
-
-### `2.0.0` (2024-08-07)
-
-- Revamped
-
 ## Author
 
 - Author: Seongnoh Sean Yi <eouia0819@gmail.com>
 
   [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8Y56IFLK)
-
-- Repository : https://github.com/MMRIZE/MMM-CountEvents
-- Version: 2.0.0 (2024-08-07)
