@@ -4,7 +4,7 @@
   "description": "MagicMirror module which can count down or count up for events",
   "main": "MMM-CountEvents.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/**/*.test.js",
     "postinstall": "./postinstall.sh"
   },
   "repository": {
