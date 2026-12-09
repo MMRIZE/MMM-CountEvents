@@ -5,6 +5,7 @@
   "main": "MMM-CountEvents.js",
   "type": "commonjs",
   "scripts": {
+    "demo": "cd ../../ && MM_CONFIG_FILE=modules/MMM-CountEvents/demo.config.js node --run start:dev",
     "test": "node --test tests/**/*.test.js",
     "postinstall": "./postinstall.sh"
   },
