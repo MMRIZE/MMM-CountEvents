@@ -1,6 +1,6 @@
 {
   "name": "mmm-countevents",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "MagicMirror module which can count down or count up for events",
   "main": "MMM-CountEvents.js",
   "type": "commonjs",
