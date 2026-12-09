@@ -31,9 +31,11 @@ Module.register("MMM-CountEvents", {
     this.config.locale = this.config?.locale ?? config?.locale ?? "en";
   },
 
-  getTargetTime: function (event) {
+  getTargetTime: function (event, now = Date.now()) {
     const t = new Date(event.targetTime);
-    const n = new Date(Date.now());
+    if (Number.isNaN(t.valueOf())) return null;
+
+    const n = new Date(now);
     const tMonth = t.getMonth();
     const tDate = t.getDate();
     const tHour = t.getHours();
@@ -117,24 +119,36 @@ Module.register("MMM-CountEvents", {
     return nextT;
   },
 
+  sortEvents: function (events, now = Date.now()) {
+    if (!["asc", "desc"].includes(this.config.orderByTimeLeft)) {
+      return events.slice();
+    }
+
+    const direction = this.config.orderByTimeLeft === "asc" ? 1 : -1;
+    return events
+      .map((event, index) => {
+        const targetTime = this.getTargetTime(this.regularize(event), now);
+        return {
+          event,
+          index,
+          distance: targetTime === null ? null : Math.abs(targetTime.valueOf() - now),
+        };
+      })
+      .sort((a, b) => {
+        if (a.distance === null && b.distance === null) return a.index - b.index;
+        if (a.distance === null) return 1;
+        if (b.distance === null) return -1;
+        return (a.distance - b.distance) * direction || a.index - b.index;
+      })
+      .map(({ event }) => event);
+  },
+
   getDom: function () {
     const wrapper = document.createElement("ul");
     wrapper.classList.add("CE");
     wrapper.id = this.config.identifier;
 
-    let events = this.config.events.slice();
-
-    if (this.config.orderByTimeLeft) {
-      events.sort((a, b) => {
-        const aTime = this.getTargetTime(this.regularize(a)).valueOf();
-        const bTime = this.getTargetTime(this.regularize(b)).valueOf();
-        if (this.config.orderByTimeLeft === "asc") return aTime - bTime;
-        if (this.config.orderByTimeLeft === "desc") return bTime - aTime;
-        return 0;
-      });
-    }
-
-    events.forEach((ev) => {
+    this.sortEvents(this.config.events).forEach((ev) => {
       const event = this.regularize(ev);
       const mmt = this.mmTime(event);
       if (!mmt) return;
@@ -155,8 +169,10 @@ Module.register("MMM-CountEvents", {
   },
 
   mmTime: function (event) {
-    const targetTime = new Date(this.getTargetTime(event));
     const now = Date.now();
+    const targetTime = this.getTargetTime(event, now);
+    if (targetTime === null) return false;
+
     if (event.ignoreBefore && targetTime.valueOf() - +event.ignoreBefore > now)
       return false;
     if (event.ignoreAfter && targetTime.valueOf() + +event.ignoreAfter < now)
@@ -182,15 +198,20 @@ Module.register("MMM-CountEvents", {
           : "now",
     );
     if (event.className) mmt.classList.add(event.className);
-    mmt.onPassed = (ev) => {
+    mmt.onPassed = () => {
       let ret = null;
       if (typeof event?.onPassed === "function") {
         ret = event.onPassed(event, mmt);
       }
-      if (event.repeat) mmt.time = new Date(this.getTargetTime(event));
+      if (event.repeat) {
+        mmt.time = this.getTargetTime(event);
+        if (["asc", "desc"].includes(this.config.orderByTimeLeft)) {
+          this.updateDom(0);
+        }
+      }
       return ret;
     };
-    mmt.onUpdated = (ev) => {
+    mmt.onUpdated = () => {
       let ret = null;
       if (typeof event?.onUpdated === "function") {
         ret = event.onUpdated(event, mmt);

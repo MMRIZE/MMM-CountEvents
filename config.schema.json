@@ -125,6 +125,22 @@
     "onUpdated": {
       "description": "Function called with the event and mm-time element after each refresh"
     },
+    "orderByTimeLeft": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        }
+      ],
+      "default": null,
+      "description": "Module-wide order by absolute distance to each target time; asc is closest first, desc is farthest first, and null keeps the configured list order"
+    },
     "events": {
       "type": "array",
       "default": [],
