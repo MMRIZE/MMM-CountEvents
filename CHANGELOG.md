@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.1.1](https://github.com/MMRIZE/MMM-CountEvents/compare/v2.1.0...v2.1.1) (2026-12-24)
+
+### Documentation
+
+* **readme:** add update instructions ([56c82b5](https://github.com/MMRIZE/MMM-CountEvents/commit/56c82b51f68945e958cb7e31bad34926b0e7a0a0))
+
+### Chores
+
+* add dependabot config ([1210fd9](https://github.com/MMRIZE/MMM-CountEvents/commit/1210fd9b8acde65649eaf80adcb07340369cc31f))
+* add linting setup ([289cc5e](https://github.com/MMRIZE/MMM-CountEvents/commit/289cc5eb848ddbb43f18067bd176ba3df7c472ea))
+* remove postinstall dependency setup ([b0df63d](https://github.com/MMRIZE/MMM-CountEvents/commit/b0df63ddbeac0bc94d27fbd941cb0da6345dc999))
+* switch license file to markdown ([da2f652](https://github.com/MMRIZE/MMM-CountEvents/commit/da2f652df0fbc9833805738a4ff50cd018708903))
+* update devDependencies ([b84c3b9](https://github.com/MMRIZE/MMM-CountEvents/commit/b84c3b98c9d4d265a373d937b5964aeb00e166f3))
+
+### Code Refactoring
+
+* fix linter issues ([95e3b1a](https://github.com/MMRIZE/MMM-CountEvents/commit/95e3b1af24d2f0592c6a3266844c879f05d75be4))
+
 ## [2.1.0](https://github.com/MMRIZE/MMM-CountEvents/compare/v2.0.0...v2.1.0) (2026-12-09)
 
 ### Added
