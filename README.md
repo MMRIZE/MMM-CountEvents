@@ -151,8 +151,8 @@ These properties in `config:[]` will be applied to each event by default. You ca
 |`numberOnly` | false | Wheter displaying only number (without literals) or not. <br/>`false`: "in 12 hours" <br/>`true`: "12". |
 |`numberSign` | false | Displaying `+` or `-` <br/> This will be valid only with `numberOnly: true` options.|
 |`useQuarter` | false | Add `quarter` unit into the `unit: "auto"` options. |
-|`onPassed` | callback function `(event, element)`| When the `targetTime` is passed, this callback function would be called. Usually this will be used for an alarm function. See the [Examples]<br/>- The check for passing moment is depending on the `refresh` interval.<br/>- When if the event is repeated, this function would be called again at a time.|
-|`onUpdated` | callback function `(event, element)` | When the event is refreshed by `refresh` option, this callback function would be called. Usually this will be used for modifying the result on real-time. See the [Examples]|
+|`onPassed` | callback function `(event, element)`| When the `targetTime` is passed, this callback function would be called. Usually this will be used for an alarm function. See the [Examples](#examples)<br/>- The check for passing moment is depending on the `refresh` interval.<br/>- When if the event is repeated, this function would be called again at a time.|
+|`onUpdated` | callback function `(event, element)` | When the event is refreshed by `refresh` option, this callback function would be called. Usually this will be used for modifying the result on real-time. See the [Examples](#examples)|
 |`orderByTimeLeft` | null | **Available values**: `null`, `"asc"`, `"desc"`<br/>Module-wide event ordering. `"asc"` puts the events closest to their target time first, `"desc"` puts the farthest first, and `null` keeps the configured list order. Past and future targets are compared by absolute time distance. Invalid targets remain at the end and are not rendered. Repeating events are reordered when they advance to their next occurrence.|
 |`events` | [] | Array of event objects to display. |
 
@@ -161,7 +161,7 @@ These properties in `config:[]` will be applied to each event by default. You ca
 | Property     | default value | Description                                                                                                                                                            |
 | :----------- | :-----------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`      |   "nonamed"   | The title of the event. This value will be injected into the first `class="title"` element in `output` template of the event.                                          |
-| `targetTime` | "2025-01-01"  | The target time of the event. <br/>**Available Types**<br/>- _Unix Timestamp_ <br/>- _Date-like String_: See the below [[Time format]] <br/>- _Javascript Date Object_ |
+| `targetTime` | "2025-01-01"  | The target time of the event. <br/>**Available Types**<br/>- _Unix Timestamp_ <br/>- _Date-like String_: See the [Time format](#time-format) section <br/>- _Javascript Date Object_ |
 
 > Common event properties can be overridden in individual event objects. `orderByTimeLeft` is a module-wide option and controls the entire event list.
 
@@ -350,9 +350,9 @@ onUpdated: (event, element) => {
 
 For `targetTime`, [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) and [RFC 2822](https://tools.ietf.org/html/rfc2822#section-3.3) available.
 
-**[RFC 2822]**
+**[RFC 2822](https://datatracker.ietf.org/doc/html/rfc2822)**
 
-```
+```text
 6 Mar 17 21:22 UT
 6 Mar 17 21:22:23 UT
 6 Mar 2017 21:22:23 GMT
@@ -361,9 +361,9 @@ Mon 06 Mar 2017 21:22:23 z
 Mon, 06 Mar 2017 21:22:23 +0000
 ```
 
-**[ISO 8601]**
+**[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)**
 
-```
+```text
 2013-02-08  # A calendar date part
 2013-W06-5  # A week date part
 2013-039    # An ordinal date part
