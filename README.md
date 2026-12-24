@@ -26,18 +26,7 @@ cd MMM-CountEvents
 npm ci --omit=dev
 ```
 
-This module needs `MMM-CustomElementTime` module also. It would be installed by execution of `postinstall.sh`. Usually This script will be run automatically by `npm install` but, when that is not executed properly, do it by manual.
-
-```sh
-# In some environments, you may need to allow permission
-chmod 755 ./postinstall.sh
-
-sh ./postinstall.sh
-# OR
-./postinstall.sh
-```
-
-But when you have still a problem, you can install that module also by manual.
+This module needs `MMM-CustomElementTime` as a separate module. Install it manually:
 
 ```sh
 cd ~/MagicMirror/modules
@@ -46,12 +35,15 @@ git clone https://github.com/MMRIZE/MMM-CustomElementTime
 
 ## Update
 
-Navigate to the module directory, pull the latest changes, and install the dependencies:
+Navigate to both module directories, pull the latest changes, and install the dependencies:
 
 ```sh
 cd ~/MagicMirror/modules/MMM-CountEvents
 git pull
 npm ci --omit=dev
+
+cd ~/MagicMirror/modules/MMM-CustomElementTime
+git pull
 ```
 
 Restart MagicMirror to apply the update.

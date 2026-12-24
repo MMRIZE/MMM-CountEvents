@@ -14,7 +14,6 @@
     "lint": "xo",
     "lint:fix": "xo --fix",
     "test": "node --test tests/**/*.test.js",
-    "postinstall": "./postinstall.sh",
     "release": "commit-and-tag-version --config ./changelog.config.mjs"
   },
   "keywords": [
