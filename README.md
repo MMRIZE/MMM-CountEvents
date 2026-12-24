@@ -23,7 +23,7 @@ Countdown or countup for events
 cd ~/MagicMirror/modules
 git clone https://github.com/MMRIZE/MMM-CountEvents
 cd MMM-CountEvents
-npm install
+npm ci --omit=dev
 ```
 
 This module needs `MMM-CustomElementTime` module also. It would be installed by execution of `postinstall.sh`. Usually This script will be run automatically by `npm install` but, when that is not executed properly, do it by manual.
@@ -43,6 +43,18 @@ But when you have still a problem, you can install that module also by manual.
 cd ~/MagicMirror/modules
 git clone https://github.com/MMRIZE/MMM-CustomElementTime
 ```
+
+## Update
+
+Navigate to the module directory, pull the latest changes, and install the dependencies:
+
+```sh
+cd ~/MagicMirror/modules/MMM-CountEvents
+git pull
+npm ci --omit=dev
+```
+
+Restart MagicMirror to apply the update.
 
 ## Configuration
 
